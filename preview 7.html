@@ -1,279 +1,125 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>Fabulous Android System</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.json">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAIN</title>
+
 <style>
-/* ===== Global Dark Fabulous Theme ===== */
-body {
-  margin:0;
-  background:#111;
-  font-family:'Arial',sans-serif;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  height:100vh;
-  overflow:hidden;
-  -webkit-user-select:none;
-  touch-action:none;
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#0f172a,#7c3aed);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
 }
-#phone_shell {
-  width:390px;
-  height:844px;
-  border-radius:40px;
-  overflow:hidden;
-  background:#111;
-  box-shadow:0 0 40px rgba(0,0,0,0.9);
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  touch-action:none;
-}
-#status_bar {
-  height:25px;
-  background:#111;
-  color:#0ff;
-  font-size:12px;
-  display:flex;
-  justify-content:space-between;
-  padding:env(safe-area-inset-top,4px) 8px 4px 8px;
-}
-#screen { flex:1; background:#111; position:relative; overflow:hidden; }
-#lock_screen {
-  position:absolute;
-  width:100%;
-  height:100%;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  color:#0ff;
-  background:rgba(17,17,17,0.95);
-  z-index:10;
-}
-#time_display { font-size:48px; margin-bottom:10px; text-shadow:0 0 10px #0ff; }
-.unlock_btn {
-  padding:10px 20px;
-  border:none;
-  background:#0ff;
-  color:#111;
-  border-radius:25px;
-  cursor:pointer;
-  transition:0.3s;
-}
-.unlock_btn:hover{ transform:scale(1.05); box-shadow:0 0 15px #0ff; }
 
-#home_screen { position:absolute; width:100%; height:100%; display:none; color:white; z-index:5; }
-#app_grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:10px;
-  padding:10px;
+/* Decorations */
+.circle{
+    position:fixed;
+    border-radius:50%;
+    background:rgba(255,255,255,0.1);
 }
-.app_icon {
-  text-align:center;
-  cursor:pointer;
-  user-select:none;
-  transition:0.3s;
-}
-.app_icon:hover { transform:scale(1.1); }
-.icon_box {
-  width:60px;
-  height:60px;
-  background:rgba(0,255,255,0.1);
-  border-radius:15px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:30px;
-  margin:auto;
-  box-shadow:0 0 10px #0ff;
-}
-#dock {
-  position:absolute;
-  bottom:0;
-  width:100%;
-  background:rgba(0,0,0,0.4);
-  display:flex;
-  justify-content:space-around;
-  padding:10px 0;
-}
-.dock_icon {
-  font-size:25px;
-  cursor:pointer;
-  transition:0.3s;
-}
-.dock_icon:hover{ transform:scale(1.2); text-shadow:0 0 10px #0ff; }
 
-#app_window {
-  position:absolute;
-  width:100%;
-  height:100%;
-  background:#111;
-  display:none;
-  color:#0ff;
-  z-index:15;
-  overflow:auto;
-  animation:fadeIn 0.5s;
+.c1{
+    width:200px;
+    height:200px;
+    top:50px;
+    left:50px;
 }
-.app_header { background:#000; padding:10px; color:#0ff; }
-.close_btn { float:right; cursor:pointer; transition:0.3s; }
-.close_btn:hover{ transform:scale(1.2); }
 
-#apk_input { display:none; }
-.install_btn {
-  position:fixed;
-  bottom:20px;
-  right:20px;
-  z-index:20;
-  padding:15px;
-  background:#0ff;
-  color:#111;
-  border:none;
-  border-radius:50%;
-  font-size:24px;
-  cursor:pointer;
-  box-shadow:0 0 15px #0ff;
-  transition:0.3s;
+.c2{
+    width:150px;
+    height:150px;
+    bottom:50px;
+    right:50px;
 }
-.install_btn:hover{ transform:scale(1.2); box-shadow:0 0 25px #0ff; }
 
-/* Animations */
-@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+.c3{
+    width:100px;
+    height:100px;
+    top:300px;
+    right:200px;
+}
+
+/* Card */
+.card{
+    max-width:700px;
+    margin:50px auto;
+    background:rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:20px;
+}
+
+h1{
+    font-size:60px;
+    margin-bottom:10px;
+}
+
+.tiktok{
+    display:inline-block;
+    margin:20px 0;
+    padding:12px 24px;
+    border-radius:30px;
+    text-decoration:none;
+    color:white;
+    background:linear-gradient(90deg,#ff0050,#00f2ea);
+}
+
+.story{
+    text-align:left;
+    line-height:1.8;
+    margin-top:20px;
+}
+
+.credit{
+    margin-top:20px;
+    color:#ccc;
+    font-style:italic;
+}
 </style>
 </head>
 <body>
 
-<div id="phone_shell">
+<div class="circle c1"></div>
+<div class="circle c2"></div>
+<div class="circle c3"></div>
 
-  <div id="status_bar">
-    <span id="clock"></span>
-    <span>📶 🔋</span>
-  </div>
+<div class="card">
 
-  <div id="screen">
+<h1>☔ RAIN ☔</h1>
 
-    <!-- Lock Screen -->
-    <div id="lock_screen">
-      <div id="time_display"></div>
-      <button class="unlock_btn" onclick="unlock()">Unlock</button>
-    </div>
+<p>🌧️ Добро пожаловать в мои социальные сети 🌧️</p>
 
-    <!-- Home Screen -->
-    <div id="home_screen">
-      <div id="app_grid">
-        <div class="app_icon" onclick="openApp('notes')">
-          <div class="icon_box">📝</div>Notes
-        </div>
-        <div class="app_icon" onclick="openApp('geometrydash')">
-          <div class="icon_box">⬛</div>Geometry Dash
-        </div>
-        <div class="app_icon" onclick="openApp('app_importer')">
-          <div class="icon_box">📥</div>App Importer
-        </div>
-      </div>
-      <div id="dock">
-        <div class="dock_icon" onclick="openApp('phone')">📞</div>
-        <div class="dock_icon" onclick="openApp('notes')">📝</div>
-      </div>
-    </div>
+<a class="tiktok" href="https://www.tiktok.com/@standoff_rain" target="_blank">
+🎵 TikTok: @standoff_rain
+</a>
 
-    <!-- App Window -->
-    <div id="app_window">
-      <div class="app_header">
-        <span id="app_title"></span>
-        <span class="close_btn" onclick="closeApp()">✕</span>
-      </div>
-      <div id="app_content"></div>
-    </div>
+<div class="story">
+<h2>🎮 Мой путь в Standoff</h2>
 
-    <!-- APK Importer FAB -->
-    <input type="file" id="apk_input" accept=".apk"/>
-    <button class="install_btn" onclick="document.getElementById('apk_input').click()">➕</button>
+<p>
+Привет! Я Rain. Каждый матч для меня — это новый вызов, новые эмоции и возможность доказать, на что я способен.
+</p>
 
-  </div>
+<p>
+За время игры было множество побед, поражений, красивых клатчей и незабываемых моментов. Каждая катка помогает мне становиться сильнее и опытнее.
+</p>
+
+<p>
+Здесь ты найдёшь мои лучшие хайлайты, игровые моменты, достижения и путь к новым целям. Спасибо каждому, кто поддерживает меня и следит за моим развитием. Это только начало! 🚀
+</p>
+
+<div class="credit">
+сделано чат гпт
 </div>
 
-<script>
-// ===== Clock =====
-function updateClock(){
-  let d=new Date();
-  let t=d.getHours().toString().padStart(2,"0")+":"+d.getMinutes().toString().padStart(2,"0");
-  document.getElementById("clock").textContent=t;
-  document.getElementById("time_display").textContent=t;
-}
-setInterval(updateClock,1000);
-updateClock();
+</div>
 
-// ===== Unlock =====
-function unlock(){
-  document.getElementById("lock_screen").style.display="none";
-  document.getElementById("home_screen").style.display="block";
-}
+<p>🔥 Следи за моими хайлайтами, клипами и лучшими моментами в Standoff 🔥</p>
 
-// ===== Open App =====
-function openApp(name){
-  const win=document.getElementById("app_window");
-  const title=document.getElementById("app_title");
-  const content=document.getElementById("app_content");
-  win.style.display="block";
-  title.textContent=name;
+</div>
 
-  if(name==="notes"){
-    content.innerHTML='<textarea style="width:90%;height:200px;background:#222;color:#0ff;border:none;padding:10px;border-radius:10px;">Write your notes here...</textarea>';
-  } else if(name==="geometrydash"){
-    content.innerHTML='<p style="color:red;font-weight:bold;">This game is intentionally broken!</p>';
-  } else if(name==="app_importer"){
-    content.innerHTML=`<h3>App Importer</h3>
-      <p>Click the floating "+" button to import APKs. Installed apps will appear on the home screen.</p>`;
-  } else {
-    // Installed APKs
-    const storedApps = JSON.parse(localStorage.getItem("installedAPKs")||"[]");
-    const app = storedApps.find(a=>a.name===name);
-    if(app){
-      content.innerHTML=`<h3>${app.name}</h3>
-      <p>APK installed. Browsers cannot execute APKs, but you can download it:</p>
-      <a href="${app.url}" download="${app.name}.apk">Download APK</a>`;
-    } else {
-      content.innerHTML="<p>Unknown app.</p>";
-    }
-  }
-}
-
-// ===== Close App =====
-function closeApp(){
-  document.getElementById("app_window").style.display="none";
-}
-
-// ===== Install APK =====
-document.getElementById("apk_input").addEventListener("change",function(){
-  if(!this.files.length) return;
-  const file = this.files[0];
-  const appName=file.name.replace(/\.apk$/i,'');
-  const grid=document.getElementById("app_grid");
-  const url=URL.createObjectURL(file);
-
-  // Animate icon
-  const appDiv=document.createElement("div");
-  appDiv.className="app_icon";
-  appDiv.style.opacity=0;
-  appDiv.innerHTML=`<div class="icon_box">📦</div>${appName}`;
-  grid.appendChild(appDiv);
-  setTimeout(()=>{ appDiv.style.transition="0.5s"; appDiv.style.opacity=1; },50);
-
-  appDiv.onclick=function(){ openApp(appName); };
-
-  // Save to localStorage
-  const storedApps = JSON.parse(localStorage.getItem("installedAPKs")||"[]");
-  storedApps.push({name:appName,url:url});
-  localStorage.setItem("installedAPKs",JSON.stringify(storedApps));
-
-  alert(appName+" installed!");
-});
-</script>
 </body>
 </html>
